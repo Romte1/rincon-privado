@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es" class="js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Un rincón privado</title>
+  <meta name="theme-color" content="#f3d3df" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="private.css?v=mxc12gvb" />
+</head>
+<body class="gate-body">
+  <div class="gate" id="gate">
+    <div class="gate-card" id="gate-card">
+      <div class="gate-mark" aria-hidden="true">✦</div>
+      <p class="gate-kicker">Un rincón privado</p>
+      <h1 class="gate-title">Para Luna.</h1>
+      <p class="gate-copy">Hay cosas que no se comparten con todo el mundo.<br />Escribe el PIN para entrar.</p>
+      <form id="gate-form">
+        <label class="gate-label" for="gate-password">PIN</label>
+        <div class="gate-row">
+          <input id="gate-password" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required autofocus aria-label="PIN de 4 dígitos" />
+          <button type="submit">Entrar</button>
+        </div>
+        <p class="gate-error" id="gate-error" role="alert" hidden>Ese PIN no es. Prueba otra vez.</p>
+      </form>
+      <p class="gate-foot">Est. October 2025</p>
+    </div>
+  </div>
+  <script src="private-payload.js?v=mxc12gvb"></script>
+  <script src="unlock.js?v=mxc12gvb"></script>
+</body>
+</html>
