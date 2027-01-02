@@ -1,0 +1,63 @@
+name: Hourly data sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: Romte1/luna-and-ivan-source
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: source
+          fetch-depth: 1
+
+      - name: Checkout deployment repo
+        uses: actions/checkout@v4
+        with:
+          path: deploy
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Scrape OSRS data and build encrypted site
+        working-directory: source
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          node scripts/scrape.mjs
+          node scripts/build-private.mjs
+
+      - name: Publish encrypted build
+        working-directory: deploy
+        run: |
+          rsync -a --delete --exclude .git ../source/dist-private/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git checkout --orphan __current
+            git add -A
+            git commit -m "Current site"
+            git branch -D main
+            git branch -m main
+            git push --force origin main
+            git reflog expire --expire=now --all
+            git gc --prune=now
+          fi
